@@ -117,6 +117,7 @@ jobs:
           scripts/validate-artifact-paths-test.js
           scripts/install-opencode-assets-test.js
           scripts/copy-opencode-assets-test.js
+          scripts/floor-guard-reference-test.js
 
       - name: Validate all skills
         run: node scripts/validate-skills.js
