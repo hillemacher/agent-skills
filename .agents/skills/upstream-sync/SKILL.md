@@ -63,6 +63,8 @@ Before merging, require `git status --porcelain` to be empty, including untracke
 
 Verify the approved commit IDs still match the comparison. Merge the approved upstream commit into the selected local branch. Resolve conflicts while preserving fork-specific tooling and user-approved adaptations.
 
+If the merge aborts before recording a merge state (for example, because a write is denied), it can still leave new upstream files behind as untracked files. Confirm each one comes from the approved upstream commit, report them, and do not retry until the worktree is clean again.
+
 ### 5. Port changes deliberately
 
 - **Added assets:** copy the complete skill/persona/reference, including supporting files and executable permissions; adapt OpenCode instructions and paths before declaring differences.
@@ -71,6 +73,7 @@ Verify the approved commit IDs still match the comparison. Merge the approved up
 - **Deletions:** remove the adapted counterpart and stale declarations. If the user explicitly chooses to retain it, declare each retained file as fork-only with a reason and verify its remaining dependencies.
 - **Commands:** port behavior through OpenCode syntax; keep command inventory and descriptions aligned without copying host-specific bodies verbatim.
 - **Upstream `.opencode/`:** upstream tracks its own `.opencode/` (currently a `skills -> ../skills/` symlink). This fork does not use it: OpenCode would load the unadapted root skills from it. Keep it deleted. If the merge restores files there or stops on a conflict where upstream changed a path the fork deleted, resolve by deleting them, and port anything meaningful into `adapters/opencode/`.
+- **Shared checklists:** skills link shared checklists as `references/shared/<file>.md`. These copies are generated: `node scripts/sync-shared-references.js` writes root copies from `references/` and adapter copies from `adapters/opencode/references/`. Port checklist changes to the pack-level adapter reference, then rerun the script; never hand-edit or three-way merge a `references/shared/` copy. A copy that differs from its root counterpart, such as the adapted orchestration reference, needs its own declaration.
 - **Model workflows:** keep OpenCode reviews on host-configured on-prem models. Offer a second model only when another on-prem model is configured and selectable through OpenCode; never port external AI CLI fallbacks or hardcode a model endpoint or ID.
 
 Use `git show "$LOCAL:skills/<name>/SKILL.md"` for the pre-merge source, not the newly merged root file, when constructing a three-way adaptation merge. Apply the same principle to personas, references, and supporting files. Binary files require deliberate replacement or retention; do not run text merge tools on them.
@@ -84,7 +87,8 @@ node scripts/validate-commands.js
 node scripts/validate-opencode-mirrors.js
 node scripts/validate-reference-links.js
 node scripts/validate-artifact-paths.js
-node --test scripts/validate-opencode-mirrors-test.js scripts/install-opencode-assets-test.js scripts/copy-opencode-assets-test.js scripts/validate-commands-test.js scripts/validate-reference-links-test.js scripts/validate-artifact-paths-test.js
+node scripts/sync-shared-references.js --check
+node --test scripts/sync-shared-references-test.js scripts/validate-opencode-mirrors-test.js scripts/install-opencode-assets-test.js scripts/copy-opencode-assets-test.js scripts/validate-commands-test.js scripts/validate-reference-links-test.js scripts/validate-artifact-paths-test.js
 git ls-files .opencode
 rg -n -i '\b(claude|codex|gemini|anthropic|openai|chatgpt|copilot|cursor|windsurf|gpt)([-./ ]|\b)' adapters/opencode
 ```
@@ -108,6 +112,7 @@ rg -n -i '\b(claude|codex|gemini|anthropic|openai|chatgpt|copilot|cursor|windsur
 - Leaving deleted, renamed, or unsupported references in the pack.
 - Reintroducing named assistants or external AI model routing in `adapters/opencode` while porting upstream content.
 - Using the merged source as the base of an adaptation merge.
+- Hand-editing a generated `references/shared/` copy instead of its pack-level checklist.
 - Keeping upstream's `.opencode/` after a merge instead of deleting it and porting into `adapters/opencode/`.
 
 ## Verification
