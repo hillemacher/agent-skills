@@ -236,15 +236,17 @@ Put the most task-critical content **last** in context. Models recall content at
 
 ## MCP Integrations
 
-For richer context, use Model Context Protocol servers:
+MCP servers are optional sources of context. Before using a relevant integration, check whether the tools needed for it are available in the current session. If a needed tool is missing, name the affected step and tell the user which server to install or enable. If an exposed tool fails, report the error and the affected lookup.
 
-| MCP Server | What It Provides |
-|-----------|-----------------|
-| **Context7** | Auto-fetches relevant documentation for libraries |
-| **Chrome DevTools** | Live browser state, DOM, console, network |
-| **PostgreSQL** | Direct database schema and query results |
-| **Filesystem** | Project file access and search |
-| **GitHub** | Issue, PR, and repository context |
+Continue gathering context using available sources. Mark information as pending when it matters to the task and you have no equivalent source.
+
+| MCP Server | What It Provides | Other Sources |
+|-----------|-----------------|---------------|
+| **Context7** | Version-specific library documentation | Official docs and installed source or types |
+| **Chrome DevTools** | Live browser state, DOM, console, network | Existing browser tests and captured runtime evidence |
+| **PostgreSQL** | Direct database schema and query results | Checked-in schemas, migrations, and existing database tools |
+| **Filesystem** | Project file access and search | The session's existing file and search tools |
+| **GitHub** | Issue, PR, and repository context | Existing GitHub tools, supplied artifacts, and local Git history |
 
 ## Confusion Management
 

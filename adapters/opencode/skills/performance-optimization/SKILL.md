@@ -39,16 +39,20 @@ Measure before optimizing. Performance work without measurement is guessing — 
 
 ### Step 1: Measure
 
-Two complementary approaches — use both:
+Use both measurement approaches where available:
 
 - **Synthetic (Lighthouse, DevTools Performance tab):** Controlled conditions, reproducible. Best for CI regression detection and isolating specific issues.
 - **RUM (web-vitals library, CrUX):** Real user data in real conditions. Required to validate that a fix actually improved user experience.
+
+Before capturing a live browser trace with Chrome DevTools MCP, check that the required trace tools are available in the current session. If they are missing, tell the user to install or enable `chrome-devtools` using the setup in `browser-testing-with-devtools`. If an exposed tool fails, report the error and the affected measurement.
+
+Keep measuring with available Lighthouse reports, DevTools traces, or project monitoring. Record which measurements the evidence supports and mark any remaining measurements as pending. Use a measured baseline for each optimization.
 
 **Frontend:**
 ```javascript
 // Synthetic: Lighthouse in Chrome DevTools (or CI)
 // Chrome DevTools → Performance tab → Record
-// Chrome DevTools MCP → Performance trace
+// Chrome DevTools MCP → Performance trace (when available)
 
 // RUM: Web Vitals library in code
 import { onLCP, onINP, onCLS } from 'web-vitals';

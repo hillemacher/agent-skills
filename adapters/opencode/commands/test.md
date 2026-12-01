@@ -16,4 +16,4 @@ For bug fixes (Prove-It pattern):
 4. Confirm the test passes
 5. Run the full test suite for regressions
 
-For browser-related issues, also invoke the browser-testing-with-devtools skill to verify with Chrome DevTools MCP.
+For browser-related issues, also invoke the browser-testing-with-devtools skill to verify with the available tools and evidence. Use its guidance to report any runtime checks that remain pending.
