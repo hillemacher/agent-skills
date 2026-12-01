@@ -86,8 +86,10 @@ const GUARDED_FILES = [
 // Matches a path-like token ending in a spec/module-spec/plan/todo artifact filename,
 // including an optional directory prefix with bracket placeholders like
 // docs/features/[feature-name]/spec.md. Case-insensitive so SPEC.md and a
-// drifted spec.md are both caught, then compared against the allowlist.
-const ARTIFACT_RE = /(?:[A-Za-z0-9._[\]-]+\/)*(?:spec(?:-(?:[A-Za-z0-9-]+|<module>))?|plan|todo)\.md/gi;
+// drifted spec.md are both caught, then compared against the allowlist. The
+// lookbehind keeps the match from starting mid-word, so `test-plan.md` or
+// `release_todo.md` are not mistaken for a drifted `plan.md` / `todo.md`.
+const ARTIFACT_RE = /(?<![A-Za-z0-9._[\]-])(?:[A-Za-z0-9._[\]-]+\/)*(?:spec(?:-(?:[A-Za-z0-9-]+|<module>|<change>))?|plan|todo)\.md/gi;
 
 function findViolations(relPath) {
   const abs = path.join(ROOT, relPath);
@@ -99,8 +101,10 @@ function findViolations(relPath) {
     const matches = line.match(ARTIFACT_RE);
     if (!matches) return;
     for (const match of matches) {
-      const modulePath = /^\.opencode\/spec\/SPEC-(?:[a-z0-9]+(?:-[a-z0-9]+)*|<module>)\.md$/.test(match);
-      const compatibilityModule = /^SPEC-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(match);
+      // Module specs and (under changes/) delta specs use stable kebab-case ids.
+      const modulePath = /^\.opencode\/spec\/(?:changes\/)?SPEC-(?:[a-z0-9]+(?:-[a-z0-9]+)*|<module>|<change>)\.md$/.test(match);
+      // Upstream module specs live at the root or under spec/; delta specs at the root.
+      const compatibilityModule = /^(?:spec\/)?SPEC-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(match) || match === 'SPEC-<change>.md';
       const approved = ARTIFACT_ALLOWLIST.has(match) || modulePath || (!relPath.startsWith('adapters/opencode/') && compatibilityModule);
       if (!approved || (relPath.startsWith('adapters/opencode/') && !match.startsWith('.opencode/'))) {
         violations.push({ line: i + 1, match });

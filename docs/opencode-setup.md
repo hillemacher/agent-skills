@@ -15,7 +15,7 @@ The target must be an existing Git worktree. The installer copies adapted skills
 
 The installer never edits `AGENTS.md`, other project instructions, or `.opencode/opencode.json`. No rules file is required: OpenCode lists skill descriptions through its native `skill` tool and loads the selected skill on demand. Installing skills makes them available; it does not guarantee that every matching task will invoke one.
 
-For a single skill, copy the complete adapted folder from `adapters/opencode/skills/<name>/` into `.opencode/skills/<name>/`, including any `scripts/` and local `references/`. Also copy `adapters/opencode/references/` into `.opencode/references/` when the skill uses shared checklists. The full-pack installer avoids missing dependencies.
+For a single skill, copy the complete adapted folder from `adapters/opencode/skills/<name>/` into `.opencode/skills/<name>/`, including any `scripts/` and `references/`. Each adapted skill carries the shared checklists it links in `references/shared/`, so a single skill needs no other folder. Personas and commands use `adapters/opencode/references/`, which the full-pack installer places in `.opencode/references/`.
 
 ## Copy into an existing artifact folder
 
@@ -55,7 +55,7 @@ All answers are collected before copying. Invalid answers repeat the prompt; Ctr
 | Shared checklists | `references/` | `adapters/opencode/references/` |
 | Commands | `.claude/commands/` and other adapters | `adapters/opencode/commands/` |
 
-From an installed skill, `../../references/` resolves to `.opencode/references/`; from an installed persona or command, `../references/` reaches the same directory.
+An installed skill links its shared checklists as `references/shared/<file>.md`, inside the skill. `node scripts/sync-shared-references.js` generates those copies from `adapters/opencode/references/` (and the root skills' copies from `references/`); `--check` fails when a copy is stale. Edit the pack-level checklist, never the copy. From an installed persona or command, `../references/` resolves to `.opencode/references/`.
 
 `adapters/opencode/adapter-overrides.json` records reviewed differences with keys relative to the upstream-facing root, such as `skills/context-engineering/SKILL.md`, and a nonempty reason as the value. Unlisted files must match exactly. A deliberately retained fork-only file uses `{ "reason": "...", "forkOnly": true }`; this exception cannot be used for a file that still exists upstream. Declarations for missing or identical files fail validation.
 
@@ -81,7 +81,7 @@ OpenCode review workflows in this pack use only on-prem models configured in the
 
 ## Commands and personas
 
-The pack ships nine optional lifecycle commands:
+The pack ships ten optional lifecycle commands:
 
 | Command | Purpose |
 |---|---|
@@ -94,9 +94,10 @@ The pack ships nine optional lifecycle commands:
 | `/constraints` | Define or check the quality bar |
 | `/code-simplify` | Simplify existing code |
 | `/webperf` | Audit a browser-facing application |
+| `/a11y` | Audit an interface for WCAG 2.2 AA accessibility |
 | `/ship` | Merge specialist reports into a launch decision |
 
-Personas in `.opencode/agents/` use `mode: subagent`. Users invoke them with `@code-reviewer`, `@security-auditor`, `@test-engineer`, or `@web-performance-auditor`. The main agent dispatches through the Task tool with the corresponding `subagent_type`; independent review calls can run concurrently.
+Personas in `.opencode/agents/` use `mode: subagent`. Users invoke them with `@code-reviewer`, `@security-auditor`, `@test-engineer`, `@web-performance-auditor`, or `@accessibility-auditor`. The main agent dispatches through the Task tool with the corresponding `subagent_type`; independent review calls can run concurrently.
 
 Personas do not delegate to other personas by pack policy. This is not a claim about OpenCode's maximum supported nesting depth. `/ship` discloses sequential fallback when dispatch is unavailable and returns NO-GO when a required pass cannot be completed. See the installed [orchestration reference](../adapters/opencode/references/orchestration-patterns.md).
 

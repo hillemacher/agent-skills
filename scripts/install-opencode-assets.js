@@ -269,7 +269,7 @@ This project uses OpenCode skills installed in \`.opencode/skills/\`.
 - Follow the selected skill workflow completely; do not skip its required spec, plan, or test steps.
 - Map feature work to \`spec-driven-development\`, \`incremental-implementation\`, and \`test-driven-development\`; bugs to \`debugging-and-error-recovery\`; planning to \`planning-and-task-breakdown\`; review to \`code-review-and-quality\`.
 `);
-  console.log('Shared references were installed in .opencode/references/ and resolve from installed skills via ../../references/....');
+  console.log('Shared references were installed in .opencode/references/ for personas and commands; each skill carries its own copies in references/shared/.');
 }
 
 function main() {

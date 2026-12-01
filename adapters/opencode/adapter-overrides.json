@@ -8,10 +8,12 @@
   "skills/doubt-driven-development/SKILL.md": "Use fresh OpenCode Task review sessions and on-prem models without external model CLIs.",
   "skills/code-review-and-quality/SKILL.md": "Constrain optional second-model review to host-configured on-prem models.",
   "skills/planning-and-task-breakdown/SKILL.md": "Record specification/module/task-target handoff and save OpenCode planning artifacts outside Plan mode.",
-  "skills/spec-driven-development/SKILL.md": "Use OpenCode capability-index/module paths and hand off approved local or external specifications.",
+  "skills/spec-driven-development/SKILL.md": "Use OpenCode capability-index/module/delta-spec paths and hand off approved local or external specifications.",
   "agents/code-reviewer.md": "Describe actual OpenCode command dispatch and link the installed composition reference.",
   "agents/test-engineer.md": "Describe actual OpenCode command dispatch and link the installed composition reference.",
   "agents/web-performance-auditor.md": "Link composition guidance to the installed OpenCode orchestration reference.",
   "agents/security-auditor.md": "Link composition guidance to the installed OpenCode orchestration reference.",
-  "references/orchestration-patterns.md": "Use OpenCode dispatch, on-prem models, and pack composition policy."
+  "references/orchestration-patterns.md": "Use OpenCode dispatch, on-prem models, and pack composition policy.",
+  "skills/doubt-driven-development/references/shared/orchestration-patterns.md": "Ship the OpenCode orchestration reference (generated from adapters/opencode/references/) with the adapted skill.",
+  "agents/accessibility-auditor.md": "Link composition guidance to the installed OpenCode orchestration reference."
 }
