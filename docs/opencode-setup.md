@@ -46,6 +46,12 @@ All answers are collected before copying. Invalid answers repeat the prompt; Ctr
 
 `--dry-run` lists additions, unchanged artifacts, and conflicts without prompting or writing. The final summary reports created, replaced, skipped, and unchanged artifact counts by type; an existing skill that only gains missing resources counts as one created/additive artifact. On Windows, permission differences alone do not cause a conflict because POSIX file permissions are not fully supported.
 
+## Sync a customized project
+
+From the source checkout, ask your agent to use the [sync-agent-skills skill](../.agents/skills/sync-agent-skills/SKILL.md) and give it the target Git worktree path. If your host cannot discover the skill, provide the full path to its `SKILL.md`. The workflow also supports projects with a custom asset directory and a curated pack selection.
+
+The skill compares the target with a pinned source revision, previews three-way merges, and asks about uncertain changes before applying anything. It records per-file source revisions in the target's `.agent-skills-sync.json` so later runs can merge local edits and retry deferred files. Keep this record in version control with the synchronized assets.
+
 ## Repository layout
 
 | Assets | Upstream-facing source | OpenCode adaptation |
@@ -75,7 +81,7 @@ skill's required spec, plan, testing, and review steps. Read existing project
 conventions and CONSTRAINTS.md when relevant.
 ```
 
-The fork-maintenance skill at `.agents/skills/upstream-sync/SKILL.md` and its `.claude/skills/upstream-sync` symlink are tracked and available in fresh clones. Claude Code discovers it through the symlink; OpenCode reads it from `.agents/skills/`. It is not included in the consumer pack. Other local skills under these directories remain ignored by Git.
+The tracked `upstream-sync` and `sync-agent-skills` skills live under `.agents/skills/` and have corresponding Claude Code discovery symlinks. They are available in fresh source checkouts and are excluded from the consumer pack. Other local skills in these directories remain ignored by Git.
 
 OpenCode review workflows in this pack use only on-prem models configured in the host. Configure model routing in each installation; this repository does not pin a model ID or endpoint. An optional second-model review requires another on-prem model that OpenCode can select. Ordinary web-service and development-tool examples are independent of this AI model policy.
 

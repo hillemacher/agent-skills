@@ -7,9 +7,11 @@ node_modules/
 .claude/sdd-cache/
 .claude/skills/*
 !.claude/skills/upstream-sync
+!.claude/skills/sync-agent-skills
 evals/results/
 evals/plugin/results/
 __pycache__/
 .agents/skills/*
 !.agents/skills/upstream-sync/
+!.agents/skills/sync-agent-skills/
 .opencode/

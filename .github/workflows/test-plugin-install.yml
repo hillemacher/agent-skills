@@ -25,6 +25,9 @@ jobs:
       - name: Validate adapted OpenCode skills
         run: node scripts/validate-skills.js adapters/opencode/skills
 
+      - name: Validate maintenance skills
+        run: node scripts/validate-skills.js .agents/skills
+
       - name: Test skill lint rules
         run: node --test scripts/lib/skill-lint-test.js
 
@@ -99,6 +102,9 @@ jobs:
       - name: Test OpenCode artifact copier
         run: node --test scripts/copy-opencode-assets-test.js
 
+      - name: Test OpenCode sync preview
+        run: node --test scripts/preview-opencode-sync-test.js
+
   # Ubuntu coverage stays in the existing jobs above, preserving their check names.
   validate-platforms:
     name: Validate tooling (${{ matrix.os }})
@@ -130,6 +136,7 @@ jobs:
           scripts/validate-artifact-paths-test.js
           scripts/install-opencode-assets-test.js
           scripts/copy-opencode-assets-test.js
+          scripts/preview-opencode-sync-test.js
           scripts/floor-guard-reference-test.js
           scripts/quality-gate-test.js
           scripts/staged-secret-scan-test.js
